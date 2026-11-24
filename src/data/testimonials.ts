@@ -1,5 +1,7 @@
 export interface Testimonial {
   name: string;
+  /** Position at the hospital when the note was written, shown after the name. */
+  role?: string;
   /** Display date, e.g. "December 18, 2024". */
   date: string;
   /** Machine date for <time datetime>, e.g. "2024-12-18". */
@@ -48,6 +50,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: 'Jeff',
+    role: 'security supervisor',
     date: 'December 18, 2024',
     iso: '2024-12-18',
     featured: true,
@@ -56,6 +59,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: 'Patricia',
+    role: 'RN',
     date: 'November 20, 2024',
     iso: '2024-11-20',
     featured: true,
@@ -71,6 +75,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: 'Alicia',
+    role: '9th-floor RN supervisor',
     date: 'October 11, 2024',
     iso: '2024-10-11',
     featured: true,

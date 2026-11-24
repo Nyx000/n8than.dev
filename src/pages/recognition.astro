@@ -75,7 +75,7 @@ const rest = testimonials.filter((t) => !t.featured);
             <blockquote class="k-quote">
               <p>{t.message}</p>
               <footer>
-                {t.name}, <time datetime={t.iso}>{t.date}</time>
+                {t.role ? `${t.name}, ${t.role}` : t.name}, <time datetime={t.iso}>{t.date}</time>
               </footer>
             </blockquote>
           ))
@@ -88,7 +88,7 @@ const rest = testimonials.filter((t) => !t.featured);
             <blockquote class="k-quote k-quote--quiet">
               <p>{t.message}</p>
               <footer>
-                {t.name}, <time datetime={t.iso}>{t.date}</time>
+                {t.role ? `${t.name}, ${t.role}` : t.name}, <time datetime={t.iso}>{t.date}</time>
               </footer>
             </blockquote>
           ))
