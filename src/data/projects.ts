@@ -63,21 +63,6 @@ export const projects: Project[] = [
     tags: ['Next.js', 'React 19', 'Supabase', 'Tailwind CSS', 'TypeScript'],
   },
   {
-    title: 'Claude Conformance',
-    kind: 'tools',
-    status: 'maintained',
-    description:
-      'A model-conformance layer for Claude Code. It detects installed instructions — plugin skills, agents, CLAUDE.md — that current Anthropic guidance says to remove, and injects the doctrine matching the running model at session start. MIT licensed.',
-    url: 'https://github.com/Nyx000/claude-conformance',
-    tags: ['Claude Code', 'Python', 'PowerShell', 'Bash', 'Prompt Engineering'],
-    stats: [{ label: 'Instruction classes', value: '7' }],
-    details: `
-      <p class="hook">Claude Code gives a plugin no way to know which model it runs against, so instructions written for older models quietly degrade newer ones: mandatory verification steps, standing review gates, delegate-by-default. This layer measures that drift and corrects it from the one layer that outranks every plugin. <a href="https://github.com/Nyx000/claude-conformance" target="_blank" rel="noopener noreferrer">Read the source</a></p>
-      <ul class="highlights">
-        <li><strong>Classes, not plugin names.</strong> Seven superseded instruction classes, each traceable to a specific line of Anthropic guidance. The scanner matches on what an instruction does rather than who ships it, so a plugin installed tomorrow is already covered.</li>
-      </ul>`,
-  },
-  {
     title: 'WarmupTS',
     kind: 'tools',
     status: 'maintained',
@@ -112,6 +97,15 @@ export const projects: Project[] = [
       <ul class="highlights">
         <li><strong>It documents the trap.</strong> Controller settings only apply as one bundled write — a lone single-field write sends zero bytes and reports no error. That is the class of bug a unit test against your own encoder can never catch, because your encoder is correct and the device simply ignores it.</li>
       </ul>`,
+  },
+  {
+    title: 'claude-upgrade-audit',
+    kind: 'tools',
+    status: 'stable',
+    description:
+      "A Claude Code skill to run when the model or Claude Code itself changes. It starts from Claude Code's built-in /doctor prompt-audit, then reads each release's changelog against local hooks and settings and records every decision in a ledger. MIT licensed.",
+    url: 'https://github.com/Nyx000/claude-upgrade-audit',
+    tags: ['Claude Code', 'PowerShell', 'Bash'],
   },
   {
     title: 'Arenula',
