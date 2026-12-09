@@ -63,6 +63,24 @@ export const projects: Project[] = [
     tags: ['Next.js', 'React 19', 'Supabase', 'Tailwind CSS', 'TypeScript'],
   },
   {
+    title: 'Level Tools',
+    kind: 'tools',
+    status: 'maintained',
+    description:
+      "An s&box editor library that adds 80 tools to the editor's built-in MCP server, so an AI agent can build levels with the engine's own systems: terrain, editable mesh geometry, the navmesh, prefabs and their overrides, physics traces and collision rules. It is made for precise edits a person asks for, like raising a hill or bevelling an edge, not procedural generation. MIT licensed.",
+    url: 'https://github.com/Nyx000/level-tools',
+    tags: ['C#', 's&box', 'MCP'],
+    stats: [
+      { label: 'Tools', value: '80' },
+      { label: 'Engine bugs reported', value: '12' },
+    ],
+    details: `
+      <p class="hook">The editor's MCP server already lets an agent run any C#. Level Tools adds what that route lacks: edits the person can step back through with Ctrl+Z, inputs checked before anything changes, and a note on what to do instead when a call is refused. <a href="https://github.com/Nyx000/level-tools" target="_blank" rel="noopener noreferrer">Read the source</a></p>
+      <ul class="highlights">
+        <li><strong>Building with it found bugs in the engine.</strong> Twelve of them, in terrain, prefabs, mesh bevels and the editor's own MCP tools. Each went to Facepunch with reproduction steps, and three are <a href="https://github.com/Facepunch/sbox-public/issues?q=is%3Aissue%20author%3ANyx000" target="_blank" rel="noopener noreferrer">fixed upstream</a> so far.</li>
+      </ul>`,
+  },
+  {
     title: 'WarmupTS',
     kind: 'tools',
     status: 'maintained',
