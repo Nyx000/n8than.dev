@@ -72,12 +72,12 @@ export const projects: Project[] = [
     tags: ['C#', 's&box', 'MCP'],
     stats: [
       { label: 'Tools', value: '80' },
-      { label: 'Engine bugs reported', value: '12' },
+      { label: 's&box bugs reported', value: '12' },
     ],
     details: `
       <p class="hook">The editor's MCP server already lets an agent run any C#. Level Tools adds what that route lacks: edits the person can step back through with Ctrl+Z, inputs checked before anything changes, and a note on what to do instead when a call is refused. <a href="https://github.com/Nyx000/level-tools" target="_blank" rel="noopener noreferrer">Read the source</a></p>
       <ul class="highlights">
-        <li><strong>Building with it found bugs in the engine.</strong> Twelve of them, in terrain, prefabs, mesh bevels and the editor's own MCP tools. Each went to Facepunch with reproduction steps, and three are <a href="https://github.com/Facepunch/sbox-public/issues?q=is%3Aissue%20author%3ANyx000" target="_blank" rel="noopener noreferrer">fixed upstream</a> so far.</li>
+        <li><strong>Building with it found bugs in s&amp;box itself.</strong> Twelve of them, in terrain, prefabs, mesh bevels, the seating component and the editor's own MCP tools. Each went to Facepunch with reproduction steps, and three are <a href="https://github.com/Facepunch/sbox-public/issues?q=is%3Aissue%20author%3ANyx000%20reason%3Acompleted" target="_blank" rel="noopener noreferrer">fixed upstream</a> so far.</li>
       </ul>`,
   },
   {
