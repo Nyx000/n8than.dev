@@ -298,17 +298,20 @@ const personSchema = {
     color: var(--color-accent);
   }
 
-  /* Something is always selected: résumé, until the pointer or the keyboard picks another. */
+  /* Something is always selected: résumé, until the pointer or the keyboard picks another.
+     Below 800px it stays on résumé, since the other items have no room for it. */
   .resume-link::before,
   .picked a:focus-visible .name::before {
     opacity: 1;
   }
 
-  .title-screen:has(a:focus-visible:not(.resume-link)) .resume-link::before {
-    opacity: 0;
+  @media (min-width: 800px) {
+    .title-screen:has(a:focus-visible:not(.resume-link)) .resume-link::before {
+      opacity: 0;
+    }
   }
 
-  @media (hover: hover) {
+  @media (min-width: 800px) and (hover: hover) {
     .picked a:hover .name::before {
       opacity: 1;
     }

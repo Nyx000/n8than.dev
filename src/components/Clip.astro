@@ -53,8 +53,8 @@ const { src, still, alt } = Astro.props;
       button.hidden = false;
 
       new IntersectionObserver(
-        ([entry]) => {
-          if (!entry.isIntersecting) video.pause();
+        (entries) => {
+          if (!entries.at(-1)!.isIntersecting) video.pause();
           else if (wanted) play();
         },
         { threshold: 0.25 },

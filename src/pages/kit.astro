@@ -11,7 +11,8 @@ function project(title: string) {
   return found;
 }
 const live = project('CafeNightClub');
-const loud = testimonials.find((t) => t.pull)!;
+const repo = project('Level Tools');
+const loud = testimonials.find((t) => t.pull && t.role)!;
 const quiet = testimonials.find((t) => t.name === 'Michael')!;
 
 const colleagues = new Set(testimonials.map((t) => t.name)).size;
@@ -167,12 +168,8 @@ const colors = [
             Visit site<span class="sr-only">: {live.title} (opens in new tab)</span>
           </a>
           <a class="k-btn" href="/projects">Projects</a>
-          <a
-            class="k-link"
-            href="https://github.com/Nyx000/level-tools"
-            target="_blank"
-            rel="noopener noreferrer"
-            >View source<span class="sr-only">: Level Tools (opens in new tab)</span></a
+          <a class="k-link" href={repo.url} target="_blank" rel="noopener noreferrer"
+            >View source<span class="sr-only">: {repo.title} (opens in new tab)</span></a
           >
         </p>
       </div>
@@ -206,7 +203,7 @@ const colors = [
 
     <section class="k-row">
       <h2 class="k-title">Quote</h2>
-      <div class="k-read quotes">
+      <div class="k-read">
         <p class="purpose">A thank-you note, set as reading text with no box around it.</p>
         <blockquote class="k-quote">
           <p>{loud.pull}</p>

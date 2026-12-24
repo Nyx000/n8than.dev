@@ -255,9 +255,9 @@
       scene?.render(now / 1000);
     };
     // Only animates while on screen; reduced motion keeps the still frame.
-    const seen = new IntersectionObserver(([entry]) => {
+    const seen = new IntersectionObserver((entries) => {
       cancelAnimationFrame(rafId);
-      if (entry.isIntersecting) rafId = requestAnimationFrame(loop);
+      if (entries.at(-1)!.isIntersecting) rafId = requestAnimationFrame(loop);
     });
     if (!reduce) seen.observe(band);
 

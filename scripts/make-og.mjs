@@ -7,6 +7,7 @@ import { join } from 'node:path';
 
 const chrome = process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const dist = join(import.meta.dir, '../dist');
+const home = await Bun.file(`${dist}/index.html`).text(); // fails here when there is no build
 // Its own profile: without one, Chrome hands the page to a window that is already open.
 const profile = await mkdtemp(join(tmpdir(), 'og-'));
 const shot = join(profile, 'card.png');
@@ -20,11 +21,10 @@ const css = `
 
 const server = Bun.serve({
   port: 0,
-  async fetch(req) {
+  fetch(req) {
     const { pathname } = new URL(req.url);
     if (pathname !== '/') return new Response(Bun.file(dist + pathname));
-    const page = await Bun.file(`${dist}/index.html`).text();
-    return new Response(page.replace('</head>', `<style>${css}</style></head>`), {
+    return new Response(home.replace('</head>', `<style>${css}</style></head>`), {
       headers: { 'content-type': 'text/html' },
     });
   },
