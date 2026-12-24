@@ -62,7 +62,7 @@ export const projects: Project[] = [
     status: 'delivered',
     statusYear: 2026,
     description:
-      'Client work for Solid Woodworx, delivered and paid July 2026. They sell CNC-cut plywood drawer kits for overland vehicles through Shopify, and turning an order into a build meant an experienced person deducing the parts, counts, and hardware by hand. The tool does that deduction from a versioned catalog and prints the sheet.',
+      'Client work for Solid Wood Worx, delivered and paid July 2026. They sell CNC-cut plywood drawer kits for overland vehicles through Shopify, and turning an order into a build meant an experienced person deducing the parts, counts, and hardware by hand. The tool does that deduction from a versioned catalog and prints the sheet.',
     feature: {
       brief: "turns a shop's order into a printable build sheet for its CNC crew",
       picture: buildSheet,
