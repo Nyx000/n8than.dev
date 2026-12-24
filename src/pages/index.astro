@@ -73,13 +73,13 @@ const personSchema = {
       }
     }
     document.addEventListener('astro:page-load', () => {
+      if (window.__heroGlitchCleanup) window.__heroGlitchCleanup();
       const el = document.querySelector<HTMLElement>('.hero-glitch');
       if (!el) return;
 
       // Motion opt-out: leave the resting name untouched, schedule nothing.
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-      if (window.__heroGlitchCleanup) window.__heroGlitchCleanup();
       let timer: ReturnType<typeof setTimeout> | null = null;
       window.__heroGlitchCleanup = () => {
         if (timer) clearTimeout(timer);
@@ -300,12 +300,22 @@ const personSchema = {
 
   /* Something is always selected: résumé, until the pointer or the keyboard picks another. */
   .resume-link::before,
-  .picked a:is(:hover, :focus-visible) .name::before {
+  .picked a:focus-visible .name::before {
     opacity: 1;
   }
 
-  .title-screen:has(a:is(:hover, :focus-visible):not(.resume-link)) .resume-link::before {
+  .title-screen:has(a:focus-visible:not(.resume-link)) .resume-link::before {
     opacity: 0;
+  }
+
+  @media (hover: hover) {
+    .picked a:hover .name::before {
+      opacity: 1;
+    }
+
+    .title-screen:has(a:hover:not(.resume-link)) .resume-link::before {
+      opacity: 0;
+    }
   }
 
   @media (min-width: 800px) {
@@ -339,7 +349,6 @@ const personSchema = {
       position: static;
       margin-right: 0.5rem;
       translate: none;
-      opacity: 1;
     }
 
     .picked .name {

@@ -223,7 +223,8 @@
       const h = band!.clientHeight;
       const dpr = window.devicePixelRatio;
       const size = [w, h, dpr].join();
-      if (size === built) return;
+      // No size: the page is being swapped out.
+      if (size === built || !w || !h) return;
       built = size;
       // A canvas pixel covers a whole number of screen pixels, or the dots come out uneven at 125%
       // and 150% display scaling. It grows with the window, so the picture stays as coarse.
@@ -250,6 +251,7 @@
       rafId = requestAnimationFrame(loop);
       if (now - last < 1000 / 20) return;
       last = now;
+      build(); // moving to a screen with other scaling resizes nothing, so the observer stays quiet
       scene?.render(now / 1000);
     };
     // Only animates while on screen; reduced motion keeps the still frame.

@@ -150,7 +150,7 @@ const colors = [
           the page you are on in the header.
         </p>
         <p class="menu">
-          <span class="k-cursor" aria-current="page">selected</span>
+          <span class="k-cursor">selected</span>
           <span>not selected</span>
         </p>
       </div>
@@ -346,6 +346,10 @@ const colors = [
     font-family: var(--font-display);
     font-size: 1.5rem;
     line-height: 1.6;
+  }
+
+  .menu .k-cursor::before {
+    opacity: 1;
   }
 
   .actions {
