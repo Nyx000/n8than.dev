@@ -6,7 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   title="404 — not found | n8than.dev"
   description="That page doesn't exist. Older pages were retired; the projects page has what's current."
 >
-  <section class="container notfound">
+  <section class="k-frame notfound">
     <h1 class="code">404</h1>
     <div class="k-term" role="group" aria-label="terminal output">
       <p class="line">
@@ -42,14 +42,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </BaseLayout>
 
 <style>
-  .container {
-    width: 100%;
-    max-width: 42rem;
-    margin: 0 auto;
-    padding: var(--space-xl) var(--space-md);
-  }
-
   .notfound {
+    padding-block: var(--space-xl);
     flex: 1;
     display: flex;
     flex-direction: column;

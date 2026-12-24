@@ -1,9 +1,27 @@
-.k-heading {
+/* Heading: the page title, a name in the rail, and the quiet label over a group. */
+.k-heading,
+.k-title,
+.k-group {
   font-family: var(--font-display);
-  font-size: var(--text-h1);
   font-weight: 400;
-  line-height: 1.15;
-  margin: 0 0 var(--space-sm);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.k-heading {
+  font-size: var(--text-h1);
+}
+
+.k-title {
+  font-size: var(--text-title);
+}
+
+/* Smaller and dimmer than the names under it: it sorts them, it doesn't compete. */
+.k-group {
+  font-size: var(--text-label);
+  color: var(--color-muted);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .k-subheading {

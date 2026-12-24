@@ -26,6 +26,10 @@ body {
 html {
   scroll-behavior: smooth;
   scrollbar-color: var(--color-border) var(--color-bg);
+  /* iPhones enlarge text in landscape unless told not to, and their tap flash is black on black. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: rgb(255 102 0 / 0.25);
 }
 
 /* Anchored targets clear the fixed chrome / give breathing room. */
@@ -149,34 +153,6 @@ code {
   top: var(--space-sm);
 }
 
-/* Animated grain overlay (canvas-based, driven by grain.js) */
-#grain {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 10;
-  pointer-events: none;
-  opacity: 0.022;
-  image-rendering: pixelated;
-}
-
-/* CRT scanline overlay */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 9;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.02) 2px,
-    rgba(0, 0, 0, 0.02) 4px
-  );
-}
-
 /* Stagger fade-in animation */
 @keyframes fadeUp {
   from {
@@ -232,14 +208,6 @@ body::after {
   .stagger > * {
     animation: none;
     opacity: 1;
-  }
-
-  #grain {
-    display: none;
-  }
-
-  body::after {
-    display: none;
   }
 }
 

@@ -1,0 +1,43 @@
+/* Frame: the page skeleton. Everything starts at one left edge, the header's. A row puts a
+   name in the rail and what there is to read about it in the column beside it; below 800px
+   the rail stacks on top. */
+.k-frame {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  /* The page runs under an iPhone's notch in landscape (viewport-fit=cover); text must not. */
+  padding-inline: max(var(--gutter), env(safe-area-inset-left))
+    max(var(--gutter), env(safe-area-inset-right));
+}
+
+.k-row {
+  display: grid;
+  gap: var(--space-md) var(--rail-gap);
+  padding-block: 2.5rem;
+}
+
+.k-row + .k-row {
+  border-top: 1px solid var(--color-border);
+}
+
+.k-read {
+  min-width: 0;
+  font-size: var(--text-body);
+}
+
+.k-read > p {
+  max-width: var(--measure);
+  margin: 0 0 var(--space-md);
+}
+
+.k-read a:not([class]) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@media (min-width: 800px) {
+  .k-row {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    align-items: baseline; /* a name and the first line beside it share one */
+  }
+}

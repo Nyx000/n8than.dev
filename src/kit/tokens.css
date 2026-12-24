@@ -24,7 +24,14 @@
   --font-display: 'Share Tech Mono', ui-monospace, monospace;
   --font-body: 'Outfit Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-  --text-h1: clamp(1.5rem, 1rem + 2.2vw, 2rem); /* fluid section heading */
+  --text-sm: 0.9375rem; /* footer, tags */
+  --text-label: 1rem; /* display face: nav, status, dates */
+  --text-body: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  --text-lede: clamp(1.2rem, 1.05rem + 0.6vw, 1.4rem); /* tagline, featured notes */
+  --text-title: 1.5rem;
+  --text-pull: clamp(1.6rem, 1.2rem + 1.8vw, 2.25rem);
+  --text-name: clamp(2.75rem, 6vw, 4rem);
+  --text-h1: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
 
   /* Spacing scale */
   --space-xs: 0.25rem; /* used in about.astro; was undefined → declaration dropped */
@@ -37,7 +44,10 @@
   /* Layout */
   --container: 64rem;
   --container-narrow: 42rem;
-  --measure: 34rem; /* prose line length: about 65-75 characters in the body face */
+  --measure: 34rem; /* prose line length: at most 80 characters at --text-body */
+  --gutter: 2rem;
+  --rail: 17rem;
+  --rail-gap: 2.5rem;
 
   /* Radii */
   --radius-sm: 4px; /* chips, buttons, inputs, code, small UI */
@@ -49,4 +59,10 @@
   --dur-slow: 350ms; /* structural (expand) */
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
   --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 1rem;
+  }
 }

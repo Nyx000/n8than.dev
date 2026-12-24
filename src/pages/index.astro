@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CitadelHero from '../components/CitadelHero.astro';
-import Grain from '../components/Grain.astro';
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -28,7 +27,6 @@ const personSchema = {
   description="Nathan Huse — software engineer in San Diego. I build software people actually use: a hospital food-ordering platform, a CNC build-sheet generator, and more."
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(personSchema)} />
-  <Grain />
   <section class="hero">
     <CitadelHero />
     <div class="hero-inner stagger">
