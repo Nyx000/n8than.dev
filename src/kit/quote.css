@@ -1,31 +1,24 @@
-/* Quote: someone else's words as reading text, with no surface around them.
-   Markup is a <blockquote class="k-quote"> holding <p> and <footer>. */
+/* Quote: someone else's words as reading text, with no surface around them. Who said it
+   sits in the rail (.k-row), so the words need no mark of their own.
+   Markup is a <blockquote class="k-quote"> holding <p>. */
 .k-quote {
-  max-width: 38rem;
+  max-width: var(--measure);
   margin: 0;
-  padding-left: 1.25rem;
-  border-left: 2px solid var(--color-accent);
 }
 
 .k-quote > p {
   margin: 0;
-  font-size: 1.2rem;
-  line-height: 1.55;
+  font-size: var(--text-lede);
+  line-height: 1.5;
+}
+
+/* --quiet: body size, with the name underneath, for a long run of quotes. */
+.k-quote--quiet > p {
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 .k-quote > footer {
   margin-top: 0.6rem;
   color: var(--color-muted);
-}
-
-/* --quiet: the same words without the spine, for a long run of quotes where a
-   mark on every one would shout. */
-.k-quote--quiet {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.k-quote--quiet > p {
-  font-size: 1rem;
-  line-height: 1.7;
 }

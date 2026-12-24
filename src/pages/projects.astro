@@ -4,50 +4,59 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { projects } from '../data/projects';
 
 const liveCount = projects.filter((p) => p.status === 'live').length;
-const groups = [
-  { heading: 'Client and production work', items: projects.filter((p) => p.kind === 'work') },
-  { heading: 'Tools and open source', items: projects.filter((p) => p.kind === 'tools') },
-];
+const large = projects.filter((p) => p.feature);
+const small = projects.filter((p) => !p.feature);
 ---
 
 <BaseLayout
   title="Projects | n8than.dev"
   description="Client work, production apps, and AI tooling. The live ones are a click away."
 >
-  <div class="container">
-    <h1 class="k-heading">Projects</h1>
-    <p class="intro">{projects.length} projects, {liveCount} running live.</p>
-
-    {
-      groups.map((group) => (
-        <section>
-          <h2 class="k-subheading">{group.heading}</h2>
-          <div class="records">
-            {group.items.map((project) => (
-              <ProjectCard {...project} />
-            ))}
-          </div>
-        </section>
-      ))
-    }
+  <div class="k-frame">
+    <div class="k-row top">
+      <h1 class="k-heading">Projects</h1>
+      <p>{projects.length} projects, {liveCount} running live.</p>
+    </div>
+    {large.map((project, i) => <ProjectCard {...project} first={i === 0} />)}
+    <section>
+      <h2 class="k-group">More tools and open source</h2>
+      <div class="pairs">
+        {small.map((project) => <ProjectCard {...project} />)}
+      </div>
+    </section>
   </div>
 </BaseLayout>
 
 <style>
+  .top p {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
   section {
-    margin-top: var(--space-xl);
+    padding-block: 2.5rem;
   }
 
-  section:first-of-type {
-    margin-top: var(--space-lg);
-  }
-
-  .k-subheading {
-    margin-bottom: var(--space-md);
-  }
-
-  .records {
+  .pairs {
     display: grid;
-    gap: 1.25rem;
+    column-gap: 4rem;
+  }
+
+  .pairs > :global(article) {
+    padding-block: 1.75rem 2rem;
+  }
+
+  .pairs > :global(article + article) {
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 800px) {
+    .pairs {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .pairs > :global(article:nth-child(2)) {
+      border-top: 0;
+    }
   }
 </style>

@@ -1,186 +1,219 @@
 ---
-import { statusLabel, type Project } from '../data/projects';
+import Clip from './Clip.astro';
+import Readouts from './Readouts.astro';
+import { slugOf, statusLabel, type Project } from '../data/projects';
 
-type Props = Project;
+interface Props extends Project {
+  /** On screen before any scrolling, so its picture shouldn't wait. */
+  first?: boolean;
+}
 
-const project = Astro.props;
-const { title, description, url, tags, status, stats, details } = project;
-const isExternal = !!url && !url.startsWith('/');
+const { first, ...project } = Astro.props;
+const { title, description, url, tags, status, stats, details, feature } = project;
 // A repo link is not a running thing: only a live project gets the filled button.
 const isLive = status === 'live';
+const Name = feature ? 'h2' : 'h3';
 ---
 
-<article
-  class:list={['k-panel', { 'k-panel--live': isLive, 'k-panel--retired': status === 'retired' }]}
->
-  <div class="k-panel__head">
-    <h3 class="k-panel__title">{title}</h3>
-    <span class={`k-status k-status--${status}`}>{statusLabel(project)}</span>
-  </div>
-  <p class="k-panel__body">{description}</p>
-  <div class="k-panel__foot">
-    <ul class="k-tags">
-      {tags.map((tag) => <li>{tag}</li>)}
-    </ul>
-    <div class="actions">
+<article id={slugOf(project)} class={feature ? 'k-row large' : 'small'}>
+  <div class="id">
+    <Name class="k-title">{title}</Name>
+    <div class="where">
+      <span class={`k-status k-status--${status}`}>{statusLabel(project)}</span>
       {
         url && (
           <a
-            class:list={['k-btn', { 'k-btn--primary': isLive }]}
+            class={isLive ? 'k-btn k-btn--primary' : 'k-link'}
             href={url}
-            target={isExternal ? '_blank' : undefined}
-            rel={isExternal ? 'noopener noreferrer' : undefined}
+            target="_blank"
+            rel="noopener noreferrer"
           >
             {isLive ? 'Visit site' : 'View source'}
-            <span class="sr-only">
-              : {title}
-              {isExternal && ' (opens in new tab)'}
-            </span>
+            <span class="sr-only">: {title} (opens in new tab)</span>
           </a>
         )
       }
-      {
-        details && (
-          <button class="k-btn details-btn" type="button" aria-expanded="false">
-            Details
-            <span class="sr-only">: {title}</span>
-            <span class="chev" aria-hidden="true">
-              &#9656;
-            </span>
-          </button>
-        )
-      }
     </div>
+    {feature && stats && <Readouts items={stats} />}
   </div>
-  {
-    details && (
-      <div class="expand" inert>
-        <div class="expand-inner">
-          <div class="expand-content">
-            <Fragment set:html={details} />
-            {stats && (
-              <dl class="k-readouts">
-                {stats.map((s) => (
-                  <div class="k-readout">
-                    <dt>{s.label}</dt>
-                    <dd>{s.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-          </div>
-        </div>
-      </div>
-    )
-  }
+  <div class="k-read">
+    {
+      feature && (
+        <figure>
+          {feature.clip ? (
+            <Clip src={feature.clip} still={feature.picture} alt={feature.alt} />
+          ) : (
+            <img
+              src={feature.picture.src}
+              width={feature.picture.width}
+              height={feature.picture.height}
+              alt={feature.alt}
+              loading={first ? 'eager' : 'lazy'}
+            />
+          )}
+          <figcaption>{feature.caption}</figcaption>
+        </figure>
+      )
+    }
+    <p>{description}</p>
+    {
+      details && (
+        <details>
+          <summary>
+            Details<span class="sr-only">: {title}</span>
+          </summary>
+          <Fragment set:html={details} />
+          {!feature && stats && <Readouts items={stats} />}
+        </details>
+      )
+    }
+    <ul class="k-tags">
+      {tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+  </div>
 </article>
 
-<script>
-  document.addEventListener('astro:page-load', () => {
-    document.querySelectorAll('.details-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const panel = btn.closest('.k-panel')?.querySelector('.expand');
-        if (!panel) return;
-        const open = btn.getAttribute('aria-expanded') !== 'true';
-        btn.setAttribute('aria-expanded', String(open));
-        // inert keeps the collapsed panel's links out of the tab order + AT tree.
-        panel.toggleAttribute('inert', !open);
-      });
-    });
-  });
-</script>
-
 <style>
-  /* The record itself is the kit's panel. Only the expand behaviour and the
-     detail text live here. */
-  .actions {
+  .id {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .where {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-sm);
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    min-height: 2.25rem; /* the button's, so names line up with or without one */
   }
 
-  .details-btn {
-    gap: 0.5em;
+  figure {
+    margin: 0 0 1.5rem;
   }
 
-  /* Chevron rotates on expand instead of swapping the button's text, which
-     teleported the glyph and nudged the button width. */
-  .chev {
-    transition: transform var(--dur-fast) var(--ease);
+  figure :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
   }
 
-  .details-btn[aria-expanded='true'] .chev {
-    transform: rotate(90deg);
+  /* Dark pictures on a dark page need an edge to line up with. */
+  figure > img,
+  figure > :global(.clip) {
+    border: 1px solid #ffffff1f;
+    border-radius: var(--radius-md);
   }
 
-  .expand {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows var(--dur-slow) var(--ease);
+  figcaption {
+    margin-top: 0.6rem;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
   }
 
-  .expand:not([inert]) {
-    grid-template-rows: 1fr;
-  }
-
-  .expand-inner {
-    overflow: hidden;
-  }
-
-  .expand-content {
-    padding-top: var(--space-md);
-    margin-top: var(--space-md);
-    border-top: 1px solid var(--color-border);
-  }
-
-  .expand-content :global(.hook) {
-    max-width: var(--measure);
-    margin: 0 0 var(--space-md);
-  }
-
-  /* In-text links need more than colour to stand apart from the prose. */
-  .expand-content :global(a) {
-    text-decoration: underline;
-  }
-
-  .expand-content :global(.highlights) {
-    list-style: none;
-    padding: 0;
+  .k-read > p {
     margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
   }
 
-  .expand-content :global(.highlights li) {
+  details {
     max-width: var(--measure);
-    padding-left: 1em;
-    position: relative;
-  }
-
-  .expand-content :global(.highlights li::before) {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.65em;
-    width: 4px;
-    height: 4px;
-    background: var(--color-accent);
-    border-radius: 50%;
-  }
-
-  .expand-content :global(.highlights strong) {
-    font-weight: 600;
-  }
-
-  .expand-content .k-readouts {
     margin-top: var(--space-md);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .expand,
-    .chev {
-      transition: none;
+  summary {
+    width: fit-content;
+    padding-block: 0.25rem;
+    font-family: var(--font-display);
+    font-size: var(--text-label);
+    color: var(--color-accent);
+    cursor: pointer;
+  }
+
+  details :global(p) {
+    margin: var(--space-md) 0;
+  }
+
+  details :global(ul) {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  details :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  details :global(.k-readouts) {
+    margin-top: 1.25rem;
+  }
+
+  .k-tags {
+    margin-top: 1.25rem;
+  }
+
+  .small .k-read {
+    margin-top: var(--space-md);
+    font-size: 1rem;
+  }
+
+  @media (max-width: 799px) {
+    /* The picture comes straight after the name, and the numbers after the text they sum up. */
+    .large {
+      row-gap: 0.5rem;
+    }
+
+    .large .id {
+      display: contents;
+    }
+
+    .large .k-read {
+      margin-top: 0.5rem;
+    }
+
+    .large :global(.k-readouts) {
+      order: 1;
+      margin-top: var(--space-md);
+    }
+  }
+
+  @media (min-width: 800px) {
+    .large {
+      align-items: start;
+    }
+
+    /* The name stays beside its write-up for as long as there is more of it to read. */
+    .large .id {
+      position: sticky;
+      top: var(--space-lg);
+      margin-top: -0.35rem; /* the letters, not their line box, meet the picture's top edge */
+    }
+
+    .large .id :global(.k-readouts) {
+      display: grid;
+      gap: 0.4rem;
+      margin-top: var(--space-md);
+    }
+
+    .large .id :global(.k-readout) {
+      justify-content: space-between;
+    }
+
+    /* With room beside the name there is nothing to fold away. */
+    @supports selector(::details-content) {
+      .large summary {
+        display: none;
+      }
+
+      .large details::details-content {
+        content-visibility: visible;
+      }
+
+      .large details > :global(p:first-of-type) {
+        margin-top: 0;
+      }
     }
   }
 </style>

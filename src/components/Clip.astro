@@ -1,0 +1,121 @@
+---
+import type { ImageMetadata } from 'astro';
+
+// The still is the picture. The clip loads and plays over it only while it is in view, and
+// never by itself for someone who asked for less motion.
+interface Props {
+  src: string;
+  still: ImageMetadata;
+  alt: string;
+}
+
+const { src, still, alt } = Astro.props;
+---
+
+<div class="clip">
+  <img src={still.src} width={still.width} height={still.height} alt={alt} loading="lazy" />
+  <video {src} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <button type="button" hidden>
+    <span class="sr-only">Play the moving picture</span>
+    <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+      <path class="play" d="M4 2.5v11l9-5.5z"></path>
+      <path class="pause" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"></path>
+    </svg>
+  </button>
+</div>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    for (const clip of document.querySelectorAll<HTMLElement>('.clip')) {
+      const video = clip.querySelector('video')!;
+      const button = clip.querySelector('button')!;
+      const label = button.querySelector('span')!;
+      let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // An iPhone in Low Power Mode refuses to start a clip by itself. The still stays up and
+      // the button keeps saying play, which a tap is allowed to do.
+      const play = () => video.play().catch(() => {});
+      const sync = () => {
+        clip.classList.toggle('playing', !video.paused);
+        label.textContent = video.paused ? 'Play the moving picture' : 'Pause the moving picture';
+      };
+
+      video.addEventListener('playing', () => {
+        clip.classList.add('started');
+        sync();
+      });
+      video.addEventListener('pause', sync);
+      button.addEventListener('click', () => {
+        wanted = video.paused;
+        if (wanted) play();
+        else video.pause();
+      });
+      button.hidden = false;
+
+      new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) video.pause();
+          else if (wanted) play();
+        },
+        { threshold: 0.25 },
+      ).observe(clip);
+    }
+  });
+</script>
+
+<style>
+  .clip {
+    position: relative;
+  }
+
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    opacity: 0;
+  }
+
+  .started video {
+    opacity: 1;
+  }
+
+  button {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    color: var(--color-text);
+    background: rgb(10 10 10 / 0.72);
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  button[hidden] {
+    display: none;
+  }
+
+  button:hover {
+    color: var(--color-accent);
+  }
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .pause,
+  .playing .play {
+    display: none;
+  }
+
+  .playing .pause {
+    display: block;
+  }
+</style>

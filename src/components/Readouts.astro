@@ -1,0 +1,18 @@
+---
+interface Props {
+  items: { label: string; value: string | number }[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="k-readouts">
+  {
+    items.map((item) => (
+      <div class="k-readout">
+        <dt>{item.label}</dt>
+        <dd>{item.value}</dd>
+      </div>
+    ))
+  }
+</dl>
