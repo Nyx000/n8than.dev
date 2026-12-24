@@ -11,6 +11,7 @@ function project(title: string) {
 }
 const live = project('CafeNightClub');
 const retired = project('Arenula');
+const quiet = testimonials.find((t) => !t.featured)!;
 
 const colleagues = new Set(testimonials.map((t) => t.name)).size;
 const years = testimonials.map((t) => Number(t.iso.slice(0, 4)));
@@ -200,8 +201,8 @@ const colours = [
         <footer>Night-shift colleague, October 2024</footer>
       </blockquote>
       <blockquote class="k-quote k-quote--quiet">
-        <p>The quiet form, for a long run of notes where a mark on every one would shout.</p>
-        <footer>Night-shift colleague, January 2022</footer>
+        <p>{quiet.message}</p>
+        <footer>{quiet.name}, {quiet.date}</footer>
       </blockquote>
     </section>
   </div>
@@ -336,6 +337,10 @@ const colours = [
 
   .k-term + .k-term {
     margin-top: 0.75rem;
+  }
+
+  .k-quote + .k-quote {
+    margin-top: 1.5rem;
   }
 
   @media (max-width: 640px) {

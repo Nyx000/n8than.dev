@@ -16,7 +16,7 @@ function isActive(href: string): boolean {
 
 <header class="site-header" transition:animate="none">
   <a href="/" class="brand">n8than.dev</a>
-  <nav>
+  <nav aria-label="Site">
     {
       links.map((link) => (
         <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
