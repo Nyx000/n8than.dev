@@ -9,9 +9,11 @@ interface Props {
   description: string;
   canonicalURL?: string;
   ogImage?: string;
+  /** The home page is its own menu, so it goes without. */
+  header?: boolean;
 }
 
-const { title, description, canonicalURL, ogImage } = Astro.props;
+const { title, description, canonicalURL, ogImage, header = true } = Astro.props;
 ---
 
 <html lang="en">
@@ -19,8 +21,16 @@ const { title, description, canonicalURL, ogImage } = Astro.props;
     <Head title={title} description={description} canonicalURL={canonicalURL} ogImage={ogImage} />
   </head>
   <body>
-    <a href="#main" class="skip-link">Skip to content</a>
-    <Header />
+    {
+      header && (
+        <>
+          <a href="#main" class="skip-link">
+            Skip to content
+          </a>
+          <Header />
+        </>
+      )
+    }
     <main id="main">
       <slot />
     </main>

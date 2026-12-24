@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CitadelHero from '../components/CitadelHero.astro';
+import { projects, slugOf, statusLabel } from '../data/projects';
+
+const picked = projects.filter((p) => p.feature);
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -24,135 +27,44 @@ const personSchema = {
 
 <BaseLayout
   title="Nathan Huse — Software Engineer | n8than.dev"
-  description="Nathan Huse — software engineer in San Diego. I build software people actually use: a hospital food-ordering platform, a CNC build-sheet generator, and more."
+  description="Nathan Huse, software engineer in San Diego. I learn the job first, then write the software for it: a hospital's ordering app, a CNC shop's build sheets, 80 tools for a game editor."
+  header={false}
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(personSchema)} />
-  <section class="hero">
-    <CitadelHero />
-    <div class="hero-inner stagger">
-      <h1 class="hero-name">
-        <span class="hero-name-fx" aria-hidden="true"
-          ><span class="hero-prompt">~/</span><span class="hero-glitch" data-text="nathan"
-            >nathan</span
-          ></span
-        ><span class="sr-only">Nathan</span>
-      </h1>
-      <p class="hero-tagline">
-        software engineer, san diego. i build software people actually use.
-      </p>
-      <!-- Decorative typewriter flavour (the tagline above carries the real message),
-           so the whole widget is aria-hidden. -->
-      <div class="cmdline" aria-hidden="true">
-        <span class="cmdline-line">
-          <span class="cmdline-prompt">#</span><span class="cmdline-text"></span><span
-            class="cmdline-cursor"></span>
-        </span>
-        <!-- Invisible sizer: holds the longest command so the box reserves its width
-             (desktop) or wrapped height (mobile) without any JS measurement. Keep in
-             sync with the longest string in `commands` below. -->
-        <span class="cmdline-line cmdline-sizer">
-          <span class="cmdline-prompt">#</span><span
-            >npx tsx -e 'console.log("Making computers do what I want.")'</span
-          ><span class="cmdline-cursor"></span>
-        </span>
-      </div>
-      <nav class="hero-links" aria-label="Primary">
-        <a class="resume-link" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-          résumé
-          <span class="sr-only">(opens in new tab)</span>
-        </a>
-        <a href="/projects">projects</a>
-        <a href="/recognition">recognition</a>
-        <a href="/about">about</a>
-      </nav>
-      <div class="nav-divider" aria-hidden="true"></div>
-      <nav class="hero-social" aria-label="Elsewhere">
-        <a href="https://github.com/Nyx000" target="_blank" rel="noopener noreferrer"
-          >github<span class="sr-only"> (opens in new tab)</span></a
-        >
-        <a href="https://www.linkedin.com/in/sd-nhuse/" target="_blank" rel="noopener noreferrer"
-          >linkedin<span class="sr-only"> (opens in new tab)</span></a
-        >
-        <a href="mailto:husenathan@gmail.com">email</a>
-      </nav>
-    </div>
-  </section>
-
-  <script>
-    declare global {
-      interface Window {
-        __cmdlineCleanup?: () => void;
+  <CitadelHero />
+  <div class="k-frame title-screen">
+    <h1 class="hero-name">
+      <span aria-hidden="true"
+        ><span class="hero-prompt">~/</span><span class="hero-glitch" data-text="nathan"
+          >nathan</span
+        ></span
+      ><span class="sr-only">Nathan</span>
+    </h1>
+    <p class="hero-tagline">
+      software engineer in san diego. <br />i learn the job first, then write the software for it.
+    </p>
+    <nav class="menu" aria-label="Main menu">
+      <a class="k-cursor resume-link" href="/resume.pdf" target="_blank" rel="noopener noreferrer"
+        >résumé<span class="sr-only"> (opens in new tab)</span></a
+      >
+      <a class="k-cursor" href="/projects">projects</a>
+      <a class="k-cursor" href="/recognition">recognition</a>
+      <a class="k-cursor" href="/about">about</a>
+    </nav>
+    <ul class="picked" aria-label="Selected projects">
+      {
+        picked.map((p) => (
+          <li>
+            <a href={`/projects#${slugOf(p)}`}>
+              <span class="name k-cursor">{p.title}</span>{' '}
+              <span class={`k-status k-status--${p.status}`}>{statusLabel(p)}</span>{' '}
+              <span class="brief">{p.feature?.brief}</span>
+            </a>
+          </li>
+        ))
       }
-    }
-    document.addEventListener('astro:page-load', () => {
-      const el = document.querySelector('.cmdline-text');
-      const box = document.querySelector('.cmdline');
-      if (!el) return;
-
-      const commands = [
-        'echo "Making computers do what I want."',
-        'python3 -c \'print("Making computers do what I want.")\'',
-        'npx tsx -e \'console.log("Making computers do what I want.")\'',
-      ];
-      const parked = commands[commands.length - 1];
-
-      // Box size is reserved by the CSS `.cmdline-sizer`, so no JS measuring.
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      // Under reduced-motion, skip the animation and rest on the final command
-      // with an idle-blinking cursor.
-      if (prefersReducedMotion) {
-        el.textContent = parked;
-        return;
-      }
-
-      if (window.__cmdlineCleanup) window.__cmdlineCleanup();
-      let timer: ReturnType<typeof setTimeout> | null = null;
-      window.__cmdlineCleanup = () => {
-        if (timer) clearTimeout(timer);
-        timer = null;
-      };
-
-      // Solid cursor while characters move; resume blink only when idle/parked.
-      const setTyping = (on: boolean) => box && box.classList.toggle('is-typing', on);
-
-      let ci = 0;
-      function type(cmd: string, i: number, done: () => void) {
-        setTyping(true);
-        if (i <= cmd.length) {
-          el!.textContent = cmd.slice(0, i);
-          timer = setTimeout(() => type(cmd, i + 1, done), 55);
-        } else {
-          setTyping(false);
-          done();
-        }
-      }
-      function erase(cmd: string, i: number, done: () => void) {
-        setTyping(true);
-        if (i >= 0) {
-          el!.textContent = cmd.slice(0, i);
-          timer = setTimeout(() => erase(cmd, i - 1, done), 30);
-        } else {
-          setTyping(false);
-          done();
-        }
-      }
-      // Type each command once, then park on the last. An endless loop beside the
-      // content has no pause control, which WCAG 2.2.2 asks for.
-      function next() {
-        type(commands[ci], 0, () => {
-          if (ci === commands.length - 1) return;
-          timer = setTimeout(() => {
-            erase(commands[ci], commands[ci].length, () => {
-              ci += 1;
-              timer = setTimeout(next, 150);
-            });
-          }, 1400);
-        });
-      }
-      timer = setTimeout(next, 700);
-    });
-  </script>
+    </ul>
+  </div>
 
   <script>
     declare global {
@@ -221,39 +133,23 @@ const personSchema = {
 </BaseLayout>
 
 <style>
-  .hero {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    padding: var(--space-lg) 0;
-  }
-
-  /* Centered, capped column: matches Header's max-width so the menu's left
-     edge sits directly under the brand and margins stay balanced on wide screens */
-  .hero-inner {
-    --pad-l: var(--space-lg);
-    width: 100%;
-    max-width: 64rem;
-    margin: 0 auto;
-    padding-left: var(--pad-l);
-    padding-right: var(--space-lg);
+  .title-screen {
+    display: grid;
+    gap: var(--space-lg) var(--rail-gap);
+    padding-block: 0.5rem 2.5rem;
   }
 
   .hero-name {
+    margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(2.75rem, 6vw, 4rem);
-    color: var(--color-accent);
+    font-weight: 400;
+    font-size: var(--text-name);
     line-height: 1.05;
-    margin-bottom: var(--space-sm);
-    /* Keep "~/nathan" intact — browsers otherwise treat the slash as a break
-       opportunity and can drop "nathan" to its own line on narrow viewports. */
+    color: var(--color-accent);
+    /* Browsers treat the slash as a break opportunity. */
     white-space: nowrap;
   }
 
-  /* ~/ shell prompt: a muted anchor before the name, in place of the old clan glyph.
-     The whole visual (prompt + glitch name) is aria-hidden; screen readers read the
-     plain "Nathan" from the adjacent .sr-only span. */
   .hero-prompt {
     color: var(--color-muted);
     opacity: 0.7;
@@ -327,185 +223,146 @@ const personSchema = {
     }
   }
 
-  /* Static message under the name — the real headline (the cmdline is flavour). */
   .hero-tagline {
-    margin: 0 0 var(--space-md);
-    font-family: var(--font-body);
-    font-weight: 400;
-    font-size: 1.05rem;
-    line-height: 1.5;
-    color: var(--color-text);
+    margin: 0;
+    font-size: var(--text-lede);
+    line-height: 1.4;
+    text-wrap: balance;
   }
 
-  /* Inline-grid stack: the visible line and the invisible sizer share one cell, so the
-     box is always as wide (and, when wrapped, as tall) as the longest command — the
-     typed line can never make it grow or the following links shift. */
-  .cmdline {
-    display: inline-grid;
-    max-width: 100%;
-    font-family: var(--font-display);
-    font-size: clamp(0.85rem, 1.4vw, 0.95rem);
-    color: var(--color-muted);
-    border: 1px solid color-mix(in srgb, var(--color-accent) 6%, transparent);
-    padding: 0.4em 0.8em;
-    border-radius: 3px;
-    margin-bottom: var(--space-lg);
-  }
-
-  .cmdline-line {
-    grid-area: 1 / 1;
-    display: flex;
-    align-items: center;
-    white-space: nowrap;
-    min-width: 0;
-  }
-
-  .cmdline-sizer {
-    visibility: hidden;
-  }
-
-  .cmdline-sizer .cmdline-cursor {
-    animation: none;
-  }
-
-  /* On phones the longest command can't fit on one line; let it wrap. The sizer wraps
-     identically, so it reserves the tallest command's height and nothing below jumps. */
-  @media (max-width: 640px) {
-    .cmdline-line {
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      /* When the command wraps to two lines, top-align so the # prompt sits on the
-         first line instead of floating vertically centred against the block. */
-      align-items: flex-start;
-    }
-  }
-
-  /* Full --color-muted: dimming it with opacity dropped it to 3.34:1. */
-  .cmdline-prompt {
-    color: var(--color-muted);
-    margin-right: 0.5em;
-    white-space: pre;
-  }
-
-  .cmdline-cursor {
-    display: inline-block;
-    width: 0.6em;
-    height: 1.15em;
-    background: rgba(255, 102, 0, 0.3);
-    vertical-align: text-bottom;
-    animation: blink 0.8s step-end infinite;
-  }
-
-  /* Solid (not blinking) while characters are moving; blinks when idle/parked. */
-  .cmdline.is-typing .cmdline-cursor {
-    animation: none;
-    opacity: 1;
-  }
-
-  @keyframes blink {
-    50% {
-      opacity: 0;
-    }
-  }
-
-  /* Menu: all text on one left line; selection is colour + cursor only */
-  .hero-links,
-  .hero-social {
+  .menu {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-  }
-
-  .hero-links a,
-  .hero-social a {
-    position: relative;
     font-family: var(--font-display);
-    color: var(--color-text);
-    text-decoration: none;
-    line-height: 1.75;
-    transition: color 0.15s ease;
-  }
-
-  .hero-links a {
     font-size: clamp(1.35rem, 2.4vw, 1.6rem);
+    line-height: 1.75;
   }
 
-  /* Résumé: pinned first and always lit in the accent so it reads as the
-     primary call-to-action against the otherwise neutral menu; brightens on
-     hover like every other link. */
-  .hero-links a.resume-link {
+  .menu a {
+    color: var(--color-text);
+  }
+
+  /* Résumé is the primary action, so it is the one that is lit. */
+  .menu .resume-link,
+  .menu a:hover,
+  .menu a:focus-visible {
     color: var(--color-accent);
+    text-decoration: none;
   }
 
-  .hero-links a.resume-link:hover,
-  .hero-links a.resume-link:focus-visible {
+  .menu .resume-link:hover {
     color: var(--color-accent-hover);
   }
 
-  .hero-social a {
-    font-size: clamp(1rem, 1.6vw, 1.15rem);
+  .picked {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .picked li + li {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .picked a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 0.1rem var(--space-md);
+    padding-block: 0.8rem;
+    color: var(--color-text);
+  }
+
+  .picked li:first-child a {
+    padding-top: 0;
+  }
+
+  .picked .name {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    line-height: 1.3;
+  }
+
+  .picked .brief {
+    grid-column: 1 / -1;
     color: var(--color-muted);
+    text-wrap: balance;
   }
 
-  /* λ selection cursor: the HL lambda, in the gutter, shown only on hover/focus.
-     Absolutely positioned so it never shifts the text. */
-  .hero-links a::before,
-  .hero-social a::before {
-    content: '';
-    position: absolute;
-    left: -1.3rem;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 0.75rem;
-    height: 0.75rem;
-    background-color: var(--color-accent);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 177 185'%3E%3Cpath d='M47.243238 12.929372v25.907582h21.335657l8.762858 27.050564-65.14995 100.963372h32.003485l46.48125-68.578894 30.479512 76.960764 48.00522-15.23976-7.61987-23.62162-22.09765 6.85789L87.628587 12.929372H47.243238z'/%3E%3C/svg%3E")
-      no-repeat center / contain;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 177 185'%3E%3Cpath d='M47.243238 12.929372v25.907582h21.335657l8.762858 27.050564-65.14995 100.963372h32.003485l46.48125-68.578894 30.479512 76.960764 48.00522-15.23976-7.61987-23.62162-22.09765 6.85789L87.628587 12.929372H47.243238z'/%3E%3C/svg%3E")
-      no-repeat center / contain;
-    opacity: 0;
-    transition: opacity 0.15s ease;
-    pointer-events: none;
+  .picked a:hover {
+    text-decoration: none;
   }
 
-  .hero-links a:hover,
-  .hero-links a:focus-visible,
-  .hero-social a:hover,
-  .hero-social a:focus-visible {
+  .picked a:is(:hover, :focus-visible) .name {
     color: var(--color-accent);
   }
 
-  .hero-links a:hover::before,
-  .hero-links a:focus-visible::before,
-  .hero-social a:hover::before,
-  .hero-social a:focus-visible::before {
+  /* Something is always selected: résumé, until the pointer or the keyboard picks another. */
+  .resume-link::before,
+  .picked a:is(:hover, :focus-visible) .name::before {
     opacity: 1;
   }
 
-  .nav-divider {
-    width: 24px;
-    height: 1px;
-    background: var(--color-border);
-    margin: var(--space-sm) 0;
+  .title-screen:has(a:is(:hover, :focus-visible):not(.resume-link)) .resume-link::before {
+    opacity: 0;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .cmdline-cursor {
-      animation: none;
+  @media (min-width: 800px) {
+    .title-screen {
+      grid-template-columns: var(--rail) minmax(0, 1fr);
+      align-items: baseline;
     }
 
-    /* No glitch under reduced motion — the resting orange name is the whole show.
-       The scheduler also bails on this query, so the channels never fire. */
-    .hero-glitch::before,
-    .hero-glitch::after {
+    .hero-name,
+    .hero-tagline {
+      align-self: last baseline;
+    }
+  }
+
+  @media (max-width: 799px) {
+    .title-screen {
+      gap: 1.25rem;
+    }
+
+    .hero-name {
+      margin-bottom: -0.75rem;
+    }
+
+    /* No gutter to hang the λ in, so it stands in the line, as in the header. */
+    .k-cursor::before {
+      display: none;
+    }
+
+    .menu .resume-link::before {
+      display: inline-block;
+      position: static;
+      margin-right: 0.5rem;
+      translate: none;
+      opacity: 1;
+    }
+
+    .picked .name {
+      font-size: 1.25rem;
+    }
+
+    .picked {
+      border-top: 1px solid var(--color-border);
+      padding-top: 1.1rem;
+    }
+  }
+
+  /* One sentence a line where the second one fits. */
+  @media (max-width: 959px) {
+    .hero-tagline br {
       display: none;
     }
   }
 
-  @media (max-width: 640px) {
-    .hero-inner {
-      --pad-l: 1.75rem;
-      padding-right: var(--space-md);
+  @media (prefers-reduced-motion: reduce) {
+    .hero-glitch::before,
+    .hero-glitch::after {
+      display: none;
     }
   }
 </style>
