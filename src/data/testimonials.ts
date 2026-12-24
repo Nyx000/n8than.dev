@@ -9,6 +9,8 @@ export interface Testimonial {
   message: string;
   /** Strongest quotes, pulled above the grid. */
   featured?: boolean;
+  /** One sentence of the message, word for word, to set large above it. */
+  pull?: string;
 }
 
 // Night-shift thank-you notes from Scripps Mercy, 2022–2025. The recognition page
@@ -79,6 +81,7 @@ export const testimonials: Testimonial[] = [
     date: 'October 11, 2024',
     iso: '2024-10-11',
     featured: true,
+    pull: 'When Nate takes a day off, his absence is felt throughout the entire hospital.',
     message:
       "I've had the pleasure of observing Nate in the cafeteria for quite a while now, and he consistently brings a smile to work every day, ready to serve. While I wait for my food, I often hear fellow staff members praising his exceptional service. When Nate takes a day off, his absence is felt throughout the entire hospital. He embodies the spirit of going above and beyond. Thank you, Nate. We are all truly grateful for you!",
   },

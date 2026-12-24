@@ -12,9 +12,8 @@ const { title, description, pubDate, tags } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description}>
-  <article>
-    <header class="post-header">
-      <h1 class="k-heading">{title}</h1>
+  <article class="k-frame k-row">
+    <div class="about">
       <time datetime={pubDate.toISOString()}>
         {
           pubDate.toLocaleDateString('en-US', {
@@ -33,34 +32,28 @@ const { title, description, pubDate, tags } = Astro.props;
           </ul>
         )
       }
-    </header>
-    <slot />
+    </div>
+    <div class="k-read">
+      <h1 class="k-heading">{title}</h1>
+      <slot />
+    </div>
   </article>
 </BaseLayout>
 
 <style>
-  /* width: 100% matters: <main> is a flex column, and without it a long code line
-     widens the article past the viewport instead of scrolling inside its <pre>. */
-  article {
-    width: 100%;
-    max-width: 42rem;
-    margin: 0 auto;
-    padding: var(--space-lg);
-  }
-
-  .post-header {
-    margin-bottom: var(--space-lg);
-  }
-
   time {
     display: block;
     font-family: var(--font-display);
-    font-size: 0.95rem;
+    font-size: var(--text-label);
     color: var(--color-muted);
   }
 
   .k-tags {
     margin-top: var(--space-sm);
+  }
+
+  .k-heading {
+    margin-bottom: 1.5rem;
   }
 
   article :global(p) {
@@ -94,6 +87,12 @@ const { title, description, pubDate, tags } = Astro.props;
   article :global(code) {
     font-family: var(--font-mono);
     font-size: 0.9em;
+  }
+
+  article :global(pre > code) {
+    padding: 0;
+    background: none;
+    border: 0;
   }
 
   article :global(:not(pre) > code) {
