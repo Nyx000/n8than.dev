@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { projects, statusLabel } from '../data/projects';
+import Readouts from '../components/Readouts.astro';
+import { projects } from '../data/projects';
 import { testimonials } from '../data/testimonials';
 
 // Specimens use the site's real records, so this page cannot drift from them.
@@ -10,13 +11,13 @@ function project(title: string) {
   return found;
 }
 const live = project('CafeNightClub');
-const retired = project('Arenula');
-const quiet = testimonials.find((t) => !t.featured)!;
+const loud = testimonials.find((t) => t.pull)!;
+const quiet = testimonials.find((t) => t.name === 'Michael')!;
 
 const colleagues = new Set(testimonials.map((t) => t.name)).size;
 const years = testimonials.map((t) => Number(t.iso.slice(0, 4)));
 
-const colours = [
+const colors = [
   { token: 'accent', name: 'Suit orange', hex: '#ff6600', job: 'Live, links, the main action' },
   { token: 'hud', name: 'HUD amber', hex: '#f2a900', job: 'Numbers' },
   { token: 'combine', name: 'Combine teal', hex: '#6cb6c4', job: 'Retired, superseded' },
@@ -30,192 +31,201 @@ const colours = [
 
 <BaseLayout
   title="Kit | n8than.dev"
-  description="The parts n8than.dev is built from: colours, type and components borrowed from Half-Life 2."
+  description="The parts n8than.dev is built from: colors, type and components borrowed from Half-Life 2."
 >
-  <div class="container">
-    <h1 class="k-heading">Kit</h1>
-    <p class="lede">
-      The parts this site is built from. The colours and shapes are borrowed from Half-Life 2: suit
-      orange for what is running, the HUD's amber for numbers, Combine teal for what has been
-      retired.
-    </p>
+  <div class="k-frame">
+    <div class="k-row">
+      <h1 class="k-heading">Kit</h1>
+      <p class="k-read lede">
+        The parts this site is built from. The colors and shapes are borrowed from Half-Life 2: suit
+        orange for what is running, the HUD's amber for numbers, Combine teal for what has been
+        retired.
+      </p>
+    </div>
 
-    <section>
-      <h2 class="k-subheading">Colour</h2>
-      <p class="purpose">Four neutrals carry the page. Four signal colours each do one job.</p>
-      <ul class="swatches">
-        {
-          colours.map((c) => (
-            <li>
-              <span class={`chip chip--${c.token}`} />
-              <span>
+    <section class="k-row">
+      <h2 class="k-title">Color</h2>
+      <div class="k-read">
+        <p class="purpose">Four neutrals carry the page. Four signal colors each do one job.</p>
+        <ul class="swatches">
+          {
+            colors.map((c) => (
+              <li>
+                <span class={`chip chip--${c.token}`} />
                 <strong>{c.name}</strong>
-                <span class="note">{c.job ? `${c.hex}. ${c.job}` : c.hex}</span>
-              </span>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
-    <section>
-      <h2 class="k-subheading">Type</h2>
-      <p class="purpose">Two families for reading, one kept for code.</p>
-      <dl class="faces">
-        <div>
-          <dt>Share Tech Mono</dt>
-          <dd class="face-display">Titles, names, status and numbers</dd>
-        </div>
-        <div>
-          <dt>Outfit</dt>
-          <dd class="face-body">
-            Everything meant to be read. I ran the overnight cafeteria solo, cooking for the staff
-            of a full inner-city hospital, and built the ordering system they used.
-          </dd>
-        </div>
-        <div>
-          <dt>JetBrains Mono</dt>
-          <dd class="face-code">npx tsx -e 'console.log("code and commands only")'</dd>
-        </div>
-      </dl>
-    </section>
-
-    <section>
-      <h2 class="k-subheading">Status</h2>
-      <p class="purpose">
-        Where a project stands. The shape says it and the colour repeats it, so it still reads
-        without colour.
-      </p>
-      <dl class="states">
-        <div>
-          <dt><span class="k-status k-status--live">live</span></dt>
-          <dd>Running now. A visitor can open it and use it.</dd>
-        </div>
-        <div>
-          <dt><span class="k-status k-status--delivered">delivered 2026</span></dt>
-          <dd>Client work, built and handed to the client.</dd>
-        </div>
-        <div>
-          <dt><span class="k-status k-status--maintained">maintained</span></dt>
-          <dd>Open source that still gets updates.</dd>
-        </div>
-        <div>
-          <dt><span class="k-status k-status--stable">stable</span></dt>
-          <dd>Finished and works as published. Not being developed right now.</dd>
-        </div>
-        <div>
-          <dt><span class="k-status k-status--retired">retired 2026</span></dt>
-          <dd>Finished its run. The code stays up, read-only.</dd>
-        </div>
-      </dl>
-    </section>
-
-    <section>
-      <h2 class="k-subheading">Readout</h2>
-      <p class="purpose">
-        A number with its label, set the way the suit shows health and ammo. For real counts only.
-      </p>
-      <dl class="k-readouts">
-        <div class="k-readout">
-          <dt>Notes</dt>
-          <dd>{testimonials.length}</dd>
-        </div>
-        <div class="k-readout">
-          <dt>Colleagues</dt>
-          <dd>{colleagues}</dd>
-        </div>
-        <div class="k-readout">
-          <dt>Years</dt>
-          <dd>{Math.min(...years)}–{Math.max(...years)}</dd>
-        </div>
-      </dl>
-    </section>
-
-    <section>
-      <h2 class="k-subheading">Panel</h2>
-      <p class="purpose">
-        One record. A live project gets an orange spine; a retired one gets the Combine's cut
-        corner.
-      </p>
-      <div class="records">
-        <article class="k-panel k-panel--live">
-          <div class="k-panel__head">
-            <h3 class="k-panel__title">{live.title}</h3>
-            <span class="k-status k-status--live">{statusLabel(live)}</span>
-          </div>
-          <p class="k-panel__body">{live.description}</p>
-          <div class="k-panel__foot">
-            <ul class="k-tags">
-              {live.tags.map((tag) => <li>{tag}</li>)}
-            </ul>
-            <a
-              class="k-btn k-btn--primary"
-              href={live.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Visit site<span class="sr-only"> (opens in new tab)</span>
-            </a>
-          </div>
-        </article>
-        <article class="k-panel k-panel--retired">
-          <div class="k-panel__head">
-            <h3 class="k-panel__title">{retired.title}</h3>
-            <span class="k-status k-status--retired">{statusLabel(retired)}</span>
-          </div>
-          <p class="k-panel__body">{retired.description}</p>
-          <div class="k-panel__foot">
-            <ul class="k-tags">
-              {retired.tags.map((tag) => <li>{tag}</li>)}
-            </ul>
-            <a class="k-btn" href={retired.url} target="_blank" rel="noopener noreferrer">
-              View source<span class="sr-only"> (opens in new tab)</span>
-            </a>
-          </div>
-        </article>
+                <span class="note">{c.hex}</span>
+                {c.job && <span class="note">{c.job}</span>}
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </section>
 
-    <section>
-      <h2 class="k-subheading">Terminal</h2>
-      <p class="purpose">A command and what it printed. The 404 page is built from it.</p>
-      <div class="k-term">
-        <span class="k-term__prompt">#</span> echo "Making computers do what I want."<span
-          class="k-term__cursor"></span>
-      </div>
-      <div class="k-term">
-        <div><span class="k-term__prompt">$</span> cat /grow</div>
-        <div class="k-term__err">cat: /grow: No such file or directory</div>
-        <div>older pages were retired. /projects has what's current.</div>
+    <section class="k-row">
+      <h2 class="k-title">Type</h2>
+      <div class="k-read">
+        <p class="purpose">Two families for reading, one kept for code.</p>
+        <dl class="faces">
+          <div>
+            <dt>Share Tech Mono</dt>
+            <dd class="face-display">Titles, names, status and numbers</dd>
+          </div>
+          <div>
+            <dt>Outfit</dt>
+            <dd>
+              Everything meant to be read. I ran the overnight cafeteria solo, cooking for the staff
+              of a full inner-city hospital, and built the ordering system they used.
+            </dd>
+          </div>
+          <div>
+            <dt>JetBrains Mono</dt>
+            <dd class="face-code">npx tsx -e 'console.log("code and commands only")'</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
-    <section>
-      <h2 class="k-subheading">Quote</h2>
-      <p class="purpose">A thank-you note, set as reading text with no box around it.</p>
-      <blockquote class="k-quote">
-        <p>
-          When Nate takes a day off, his absence is felt throughout the entire hospital. He embodies
-          the spirit of going above and beyond.
+    <section class="k-row">
+      <h2 class="k-title">Row</h2>
+      <p class="k-read lede">
+        A name on the left, what there is to read about it on the right. Every page is a stack of
+        these, this one included.
+      </p>
+    </section>
+
+    <section class="k-row">
+      <h2 class="k-title">Status</h2>
+      <div class="k-read">
+        <p class="purpose">
+          Where a project stands. The shape says it and the color repeats it, so it still reads
+          without color.
         </p>
-        <footer>Night-shift colleague, October 2024</footer>
-      </blockquote>
-      <blockquote class="k-quote k-quote--quiet">
-        <p>{quiet.message}</p>
-        <footer>{quiet.name}, {quiet.date}</footer>
-      </blockquote>
+        <dl class="pairs">
+          <div>
+            <dt><span class="k-status k-status--live">live</span></dt>
+            <dd>Running now. A visitor can open it and use it.</dd>
+          </div>
+          <div>
+            <dt><span class="k-status k-status--delivered">delivered 2026</span></dt>
+            <dd>Client work, built and handed to the client.</dd>
+          </div>
+          <div>
+            <dt><span class="k-status k-status--maintained">maintained</span></dt>
+            <dd>Open source that still gets updates.</dd>
+          </div>
+          <div>
+            <dt><span class="k-status k-status--stable">stable</span></dt>
+            <dd>Finished and works as published. Not being developed right now.</dd>
+          </div>
+          <div>
+            <dt><span class="k-status k-status--retired">retired 2026</span></dt>
+            <dd>Finished its run. The code stays up, read-only.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="k-row">
+      <h2 class="k-title">Readout</h2>
+      <div class="k-read">
+        <p class="purpose">
+          A number with its label, set the way the suit shows health and ammo. For real counts only.
+        </p>
+        <Readouts
+          items={[
+            { label: 'Notes', value: testimonials.length },
+            { label: 'Colleagues', value: colleagues },
+            { label: 'Years', value: `${Math.min(...years)}–${Math.max(...years)}` },
+          ]}
+        />
+      </div>
+    </section>
+
+    <section class="k-row">
+      <h2 class="k-title">Cursor</h2>
+      <div class="k-read">
+        <p class="purpose">
+          The lambda marks the one item that is selected: under the pointer in the home page's menu,
+          the page you are on in the header.
+        </p>
+        <p class="menu">
+          <span class="k-cursor" aria-current="page">selected</span>
+          <span>not selected</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="k-row">
+      <h2 class="k-title">Button</h2>
+      <div class="k-read">
+        <p class="purpose">
+          Filled for something running that you can open. A repository gets a plain link.
+        </p>
+        <p class="actions">
+          <a class="k-btn k-btn--primary" href={live.url} target="_blank" rel="noopener noreferrer">
+            Visit site<span class="sr-only">: {live.title} (opens in new tab)</span>
+          </a>
+          <a class="k-btn" href="/projects">Projects</a>
+          <a
+            class="k-link"
+            href="https://github.com/Nyx000/level-tools"
+            target="_blank"
+            rel="noopener noreferrer"
+            >View source<span class="sr-only">: Level Tools (opens in new tab)</span></a
+          >
+        </p>
+      </div>
+    </section>
+
+    <section class="k-row">
+      <h2 class="k-title">Tags</h2>
+      <div class="k-read">
+        <p class="purpose">What a project is made of. They can't be pressed, so they get no box.</p>
+        <ul class="k-tags">
+          {live.tags.map((tag) => <li>{tag}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="k-row">
+      <h2 class="k-title">Terminal</h2>
+      <div class="k-read">
+        <p class="purpose">A command and what it printed. The 404 page is built from it.</p>
+        <div class="k-term">
+          <span class="k-term__prompt">#</span> echo "Making computers do what I want."<span
+            class="k-term__cursor"></span>
+        </div>
+        <div class="k-term">
+          <div><span class="k-term__prompt">$</span> cat /grow</div>
+          <div class="k-term__err">cat: /grow: No such file or directory</div>
+          <div>older pages were retired. /projects has what's current.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="k-row">
+      <h2 class="k-title">Quote</h2>
+      <div class="k-read quotes">
+        <p class="purpose">A thank-you note, set as reading text with no box around it.</p>
+        <blockquote class="k-quote">
+          <p>{loud.pull}</p>
+          <footer>{loud.name}, {loud.role}</footer>
+        </blockquote>
+        <blockquote class="k-quote k-quote--quiet">
+          <p>{quiet.message}</p>
+          <footer>
+            {quiet.name}, <time datetime={quiet.iso}>{quiet.date}</time>
+          </footer>
+        </blockquote>
+      </div>
     </section>
   </div>
 </BaseLayout>
 
 <style>
   /* Page layout only. Everything a specimen needs comes from src/kit/. */
-  section {
-    padding-top: var(--space-xl);
-  }
-
-  .lede,
-  .purpose {
+  .lede {
     max-width: var(--measure);
     margin: 0;
   }
@@ -225,10 +235,11 @@ const colours = [
     margin-bottom: 1.5rem;
   }
 
+  /* Signals on the first line, neutrals on the second. */
   .swatches {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-    gap: var(--space-md) 1.5rem;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem var(--space-md);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -236,26 +247,26 @@ const colours = [
 
   .swatches li {
     display: grid;
-    grid-template-columns: 3rem 1fr;
-    gap: 0.85rem;
-    align-items: center;
+    align-content: start;
+    line-height: 1.35;
   }
 
   .swatches strong {
-    display: block;
+    margin-top: 0.6rem;
     font-weight: 500;
   }
 
   .note {
-    display: block;
     color: var(--color-muted);
-    line-height: 1.35;
   }
 
   .chip {
-    height: 3rem;
+    height: 3.5rem;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
+  }
+  .swatches li:nth-child(-n + 4) .chip {
+    height: 7rem;
   }
   .chip--accent {
     background: var(--color-accent);
@@ -282,46 +293,43 @@ const colours = [
     background: var(--color-bg);
   }
 
-  .faces,
-  .states {
+  .pairs {
     margin: 0;
   }
 
-  .faces > div,
-  .states > div {
+  .pairs > div {
     display: grid;
-    grid-template-columns: 11rem 1fr;
-    gap: 0.25rem 1.5rem;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 0.1rem 1.5rem;
     align-items: baseline;
   }
 
-  .faces > div {
-    padding: 0.9rem 0;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .states > div + div {
+  .pairs > div + div {
     margin-top: 0.75rem;
   }
 
-  .faces dt,
-  .states dd {
+  .pairs dd,
+  .faces,
+  .faces dd {
+    margin: 0;
+  }
+
+  .faces > div + div {
+    margin-top: 1.5rem;
+  }
+
+  .faces dt {
     color: var(--color-muted);
   }
 
-  .faces dd,
-  .states dd {
-    margin: 0;
+  .faces dd:not(.face-display) {
+    max-width: var(--measure);
   }
 
   .face-display {
     font-family: var(--font-display);
-    font-size: 1.75rem;
-    line-height: 1.2;
-  }
-
-  .face-body {
-    max-width: var(--measure);
+    font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2rem);
+    line-height: 1.3;
   }
 
   .face-code {
@@ -330,9 +338,22 @@ const colours = [
     overflow-wrap: anywhere;
   }
 
-  .records {
+  .menu {
     display: grid;
-    gap: 1.25rem;
+    justify-items: start;
+    padding-left: 1.15rem;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md) 1.25rem;
+    margin: 0;
   }
 
   .k-term + .k-term {
@@ -340,13 +361,16 @@ const colours = [
   }
 
   .k-quote + .k-quote {
-    margin-top: 1.5rem;
+    margin-top: 1.75rem;
   }
 
   @media (max-width: 640px) {
-    .faces > div,
-    .states > div {
+    .pairs > div {
       grid-template-columns: 1fr;
+    }
+
+    .swatches {
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 </style>

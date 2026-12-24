@@ -17,11 +17,9 @@ body {
   margin: 0;
 }
 
-/* Breakpoint convention — var() is illegal in @media, so these are documentation:
-     640px  — site chrome collapse (header stack, hero pad, recognition 1-col, citadel swap)
-     720px  — /grow instrument strip ⇄ 3-up zone cards (719 max-width / 720 min-width pair)
-     1080px — /grow camera breakout
-   Content-derived exceptions commented at use sites (cmdline 640px wrap, grow 374px readout). */
+/* Breakpoints (var() is illegal in @media, so this is only documentation):
+     800px  the rail stacks above what it names; pages go to one column
+     640px  phones: a narrower gutter, the header on two lines */
 
 html {
   scroll-behavior: smooth;
@@ -43,6 +41,7 @@ body {
   color: var(--color-text);
   background-color: var(--color-bg);
   line-height: 1.6;
+  text-wrap: pretty; /* no word left alone on a last line */
   -webkit-font-smoothing: antialiased;
 }
 
@@ -88,37 +87,7 @@ code {
   color: var(--color-bg);
 }
 
-/* ============================================================================
-   Global utilities (W1). Component-scoped selectors carry Astro's
-   [data-astro-cid-*] attribute → (0,2,0), so these (0,1,0) globals never fight
-   existing page styles. Any deliberate override in W4–W7 is a compound selector.
-   ============================================================================ */
-
-/* Layout containers — replace the 5 copy-pasted per-page blocks. */
-.container {
-  width: 100%;
-  max-width: var(--container);
-  margin-inline: auto;
-  padding: var(--space-lg); /* the header's side padding, so both start on one edge */
-}
-.container--narrow {
-  max-width: var(--container-narrow);
-}
-@media (max-width: 640px) {
-  .container {
-    padding-inline: var(--space-md);
-  }
-}
-
-/* Lead paragraph under a section heading. */
-.intro {
-  max-width: 60ch;
-  margin-bottom: var(--space-lg);
-  color: var(--color-muted);
-  line-height: 1.7;
-}
-
-/* Screen-reader-only + skip link (W9 wires the skip link into BaseLayout). */
+/* For screen readers only. */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -153,61 +122,9 @@ code {
   top: var(--space-sm);
 }
 
-/* Stagger fade-in animation */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.stagger > * {
-  animation: fadeUp 0.5s var(--ease-out) both;
-}
-.stagger > *:nth-child(1) {
-  animation-delay: 0s;
-}
-.stagger > *:nth-child(2) {
-  animation-delay: 0.08s;
-}
-.stagger > *:nth-child(3) {
-  animation-delay: 0.16s;
-}
-.stagger > *:nth-child(4) {
-  animation-delay: 0.24s;
-}
-.stagger > *:nth-child(5) {
-  animation-delay: 0.32s;
-}
-.stagger > *:nth-child(6) {
-  animation-delay: 0.4s;
-}
-.stagger > *:nth-child(7) {
-  animation-delay: 0.48s;
-}
-.stagger > *:nth-child(8) {
-  animation-delay: 0.56s;
-}
-.stagger > *:nth-child(9) {
-  animation-delay: 0.64s;
-}
-/* Catch-all for groups larger than the 1–9 ladder (future blog lists). */
-.stagger > *:nth-child(n + 10) {
-  animation-delay: 0.72s;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .stagger > * {
-    animation: none;
-    opacity: 1;
   }
 }
 

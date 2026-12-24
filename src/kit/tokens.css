@@ -39,11 +39,9 @@
   --space-md: 1rem;
   --space-lg: 2rem;
   --space-xl: 4rem;
-  --space-2xl: 6rem;
 
   /* Layout */
   --container: 64rem;
-  --container-narrow: 42rem;
   --measure: 34rem; /* prose line length: at most 80 characters at --text-body */
   --gutter: 2rem;
   --rail: 17rem;
@@ -56,7 +54,6 @@
   /* Motion */
   --dur-fast: 150ms; /* color/opacity micro-states */
   --dur-med: 250ms; /* surfaces, borders, glows */
-  --dur-slow: 350ms; /* structural (expand) */
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
   --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
 }

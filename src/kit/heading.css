@@ -23,11 +23,3 @@
   padding-bottom: var(--space-sm);
   border-bottom: 1px solid var(--color-border);
 }
-
-.k-subheading {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 400;
-  line-height: 1.2;
-  margin: 0 0 var(--space-xs);
-}
