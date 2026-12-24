@@ -2,7 +2,7 @@ import type { ImageMetadata } from 'astro';
 import buildSheet from '../assets/projects/build-sheet-studio.webp';
 import dashboard from '../assets/projects/cafenightclub.webp';
 import dashboardClip from '../assets/projects/cafenightclub.mp4';
-import lounge from '../assets/projects/level-tools.webp';
+import roof from '../assets/projects/level-tools.webp';
 
 /**
  * Where a project stands. Each word is a public claim, so it has to match the record:
@@ -106,9 +106,9 @@ export const projects: Project[] = [
       "An s&box editor library that adds 80 tools to the editor's built-in MCP server, so an AI agent can build levels with the engine's own systems: terrain, editable mesh geometry, the navmesh, prefabs and their overrides, physics traces and collision rules. It is made for precise edits a person asks for, like raising a hill or bevelling an edge, not procedural generation. MIT licensed.",
     feature: {
       brief: '80 tools that let AI agents build levels in the s&box game editor',
-      picture: lounge,
-      alt: 'A brick fireplace at night in a wood-paneled lounge, with a wreath above it and stockings, candles and a snow globe along the mantel.',
-      caption: 'The fireside lounge in a Christmas level built with Level Tools.',
+      picture: roof,
+      alt: 'Looking up into a timber roof: arched trusses one behind another, with curved braces between them and a boarded ceiling above.',
+      caption: 'The timber roof of the hall in a Christmas level built with Level Tools.',
     },
     url: 'https://github.com/Nyx000/level-tools',
     tags: ['C#', 's&box', 'MCP'],
